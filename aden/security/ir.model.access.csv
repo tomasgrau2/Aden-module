@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+
+access_aden_alumno_manager,aden.alumno_manager,aden.model_aden_alumno,aden.group_aden_manager,1,1,1,1
+access_aden_programa_manager,aden.programa_manager,aden.model_aden_programa,aden.group_aden_manager,1,1,1,1
+access_aden_inscripcion_manager,aden.inscripcion_manager,aden.model_aden_inscripcion,aden.group_aden_manager,1,1,1,1
+
+
+access_aden_programa_user,aden.programa_user,aden.model_aden_programa,aden.group_aden_alumno,1,0,0,0
+access_aden_alumno_user,aden.alumno_user,aden.model_aden_alumno,aden.group_aden_alumno,1,0,0,0
+access_aden_inscripcion_user,aden.inscripcion_user,aden.model_aden_inscripcion,aden.group_aden_alumno,1,0,1,0

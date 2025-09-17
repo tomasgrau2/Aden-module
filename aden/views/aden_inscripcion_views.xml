@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="aden_inscripcion_view_list" model="ir.ui.view">
+        <field name="name">aden.inscripcion.list</field>
+        <field name="model">aden.inscripcion</field>
+        <field name="arch" type="xml">
+            <list string="Properties">
+                <field name="programa_id" string="Programa"/>
+                <field name="alumno_id" string="Alumno"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="aden_inscripcion_view_form" model="ir.ui.view">
+        <field name="name">aden.inscripcion.form</field>
+        <field name="model">aden.inscripcion</field>
+        <field name="arch" type="xml">  
+            <!-- Odoo detecta que tiene que usar este form por la raíz del arch, en este caso <form></form> -->
+            <form string="Inscripciones">
+                <sheet>
+                    <group>
+                      <group>
+                        <h1 class="mb16">Inscribir Alumno en Programa</h1>
+                        <field name="alumno_id"/>
+                        <field name="programa_id"/>
+                      </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="aden_inscripcion_action" model="ir.actions.act_window">
+      <field name="name">Inscripciones</field>
+      <field name="res_model">aden.inscripcion</field>
+      <field name="view_mode">list,form</field>
+      <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+          Crea algunas inscripciones para que aparezcan aquí
+        </p>
+      </field>
+    </record>
+
+</odoo>

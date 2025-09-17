@@ -1,0 +1,22 @@
+<odoo>
+  <!-- Categoría para agrupar tus roles en Ajustes > Usuarios -->
+  <record id="module_category_aden" model="ir.module.category">
+    <field name="name">ADEN</field>
+    <field name="description">Roles del módulo ADEN</field>
+    <field name="sequence">1</field>
+  </record>
+
+  <record id="group_aden_manager" model="res.groups">
+    <field name="name">ADEN Manager</field>
+    <field name="category_id" ref="module_category_aden"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+
+  <record id="group_aden_alumno" model="res.groups">
+    <field name="name">ADEN Alumno</field>
+    <field name="category_id" ref="module_category_aden"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+
+
+</odoo>

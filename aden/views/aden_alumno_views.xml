@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="aden_alumno_list_view" model="ir.ui.view">
+        <field name="name">aden.alumno.view</field>
+        <field name="model">aden.alumno</field>
+        <field name="arch" type="xml">
+            <list string="Alumnos">
+                <field name="name"></field>
+                <field name="apellido"></field>
+                <field name="fecha_nacimiento"></field>
+                <field name="nro_legajo" string="Número de Legajo"></field>
+                <field name="email"></field>
+                <field name="telefono" string="Teléfono"></field>
+                <field name="direccion" string="Dirección"></field>
+                <field name="pais_id" string="País"></field>
+            </list>
+        </field>
+    </record>
+
+    <record id="aden_alumno_view_form" model="ir.ui.view">
+        <field name="name">aden.alumno.form</field>
+        <field name="model">aden.alumno</field>
+        <field name="arch" type="xml">  
+            <!-- Odoo detecta que tiene que usar este form por la raíz del arch, en este caso <form></form> -->
+            <form string="Alumnos">
+                <sheet>
+                    <!-- <group>
+                        <group>
+                            <h1 class="mb16">
+                                <field name="name"/>
+                            </h1>
+                        </group>
+                    </group> -->
+                    <group>
+                        <group>
+                            <field name="name"></field>
+                            <field name="apellido"/>
+                            <field name="email"/>
+                            <field name="fecha_nacimiento" string="Fecha de Nacimiento"/>
+                        </group>
+                        <group>
+                            <field name="nro_legajo" string="Número de legajo"/>
+                            <field name="telefono" string="Teléfono"/>
+                            <field name="pais_id" string="País"/>
+                            <field name="direccion" string="Dirección"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Inscripciones">
+                            <field name="inscripcion_ids">
+                                <list>
+                                    <field name="programa_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="aden_alumno_view_search" model="ir.ui.view">
+        <field name="name">aden.alumno.view.search</field>
+        <field name="model">aden.alumno</field>
+        <field name="arch" type="xml">
+            <search string="Search Properties">
+                <field name="name" string="Nombre"/>
+                <field name="apellido" string="Apellido"/>
+                <field name="nro_legajo" string="Número de Legajo"/>
+                <field name="email" string="Email"/>
+                <field name="pais_id" string="País"/>
+                <field name="telefono" string="Teléfono"/>
+                <group string="Group By">
+                    <filter string="País" name="group_by_pais" context="{'group_by':'pais_id'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="aden_alumno_action" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">aden.alumno</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Crea algunos alumnos para que aparezcan aquí
+          </p>
+        </field>
+    </record>
+
+</odoo>
